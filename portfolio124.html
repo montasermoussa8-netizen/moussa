@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mousa Montaser | Lead Branding Engine</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #05080f;
+            color: white;
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+        }
+        .font-oswald { font-family: 'Oswald', sans-serif; }
+        
+        .bg-cinematic {
+            background: radial-gradient(circle at center, #111827 0%, #05080f 100%);
+        }
+
+        .glass-card {
+            background: rgba(15, 20, 35, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 2px solid #e60000;
+        }
+
+        .shadow-neon {
+            box-shadow: 0 0 15px rgba(230, 0, 0, 0.6), 0 0 30px rgba(230, 0, 0, 0.4);
+        }
+        .hover-shadow-neon:hover {
+            box-shadow: 0 0 25px rgba(230, 0, 0, 0.9), 0 0 50px rgba(230, 0, 0, 0.6);
+        }
+
+        .thumbnail-container img {
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .thumbnail-container:hover img {
+            transform: scale(1.08);
+        }
+
+        .glitch-text { position: relative; }
+        .glitch-text::before, .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+        }
+        .glitch-text::before {
+            left: 2px;
+            text-shadow: -2px 0 #e60000;
+            clip: rect(24px, 550px, 90px, 0);
+            animation: glitch-anim-2 3s infinite linear alternate-reverse;
+        }
+        .glitch-text::after {
+            left: -2px;
+            text-shadow: -2px 0 #00ffff;
+            clip: rect(85px, 550px, 140px, 0);
+            animation: glitch-anim 2.5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(10px, 9999px, 80px, 0); }
+            20% { clip: rect(40px, 9999px, 10px, 0); }
+            40% { clip: rect(90px, 9999px, 30px, 0); }
+            60% { clip: rect(20px, 9999px, 100px, 0); }
+            80% { clip: rect(60px, 9999px, 50px, 0); }
+            100% { clip: rect(10px, 9999px, 80px, 0); }
+        }
+        
+        /* Spark Canvas Positioning */
+        #sparks-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body class="selection:bg-[#e60000] selection:text-white">
+
+    <canvas id="sparks-canvas"></canvas>
+
+    <div class="relative z-10">
+        <nav class="fixed w-full z-50 top-0 transition-all duration-300 glass-card px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-oswald font-bold tracking-wider uppercase text-white">
+                Mousa <span class="text-[#e60000]">Montaser</span>
+            </div>
+            <div class="hidden md:flex gap-6 font-bold text-sm">
+                <a href="#portfolio" class="text-white hover:text-[#e60000] transition-colors">معرض الأعمال</a>
+                <a href="#pricing" class="text-white hover:text-[#e60000] transition-colors">باقات التصميم</a>
+                <a href="#services" class="text-white hover:text-[#e60000] transition-colors">الخدمات</a>
+            </div>
+            <a href="https://wa.me/201111572022" target="_blank" rel="noreferrer" class="px-5 py-2 border border-[#e60000] text-[#e60000] font-bold rounded hover:bg-[#e60000] hover:text-white shadow-neon transition-all duration-300">
+                01111572022
+            </a>
+        </nav>
+
+        <header class="min-h-screen flex items-center justify-center bg-cinematic pt-20 relative overflow-hidden">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#e60000] opacity-10 rounded-full blur-[120px]"></div>
+            
+            <div class="text-center px-4 relative z-10">
+                <p class="text-gray-400 tracking-[0.3em] uppercase mb-4 text-sm md:text-base font-bold">
+                    Creative Social Media & Thumbnail Expert
+                </p>
+                <div class="relative mb-2">
+                    <h1 class="text-6xl md:text-8xl font-oswald font-black uppercase tracking-tighter text-white glitch-text" data-text="MOUSA MONTASER">
+                        MOUSA MONTASER
+                    </h1>
+                </div>
+                <div class="w-24 h-1 bg-[#e60000] mx-auto mb-8 shadow-neon"></div>
+                <p class="text-xl md:text-2xl text-gray-300 max-w-2xl mx-auto leading-relaxed mb-10">
+                    نصنع الهوية، نبرز القيمة، ونحول الأفكار إلى <span class="text-[#e60000] font-bold drop-shadow-lg">انفجار بصري</span>.
+                </p>
+                
+                <div class="flex flex-wrap justify-center gap-4">
+                    <span class="px-4 py-2 glass-card rounded-full text-sm font-bold shadow-neon text-gray-200">Social Media Design</span>
+                    <span class="px-4 py-2 glass-card rounded-full text-sm font-bold shadow-neon text-gray-200">YouTube Thumbnails</span>
+                    <span class="px-4 py-2 glass-card rounded-full text-sm font-bold shadow-neon text-gray-200">Visual Effects</span>
+                </div>
+            </div>
+        </header>
+
+        <section id="portfolio" class="py-24 px-6 max-w-7xl mx-auto relative z-10">
+            <div class="flex items-center gap-4 mb-16">
+                <h2 class="text-4xl md:text-5xl font-black">أقوى <span class="text-[#e60000]">التصاميم</span></h2>
+                <div class="h-[2px] flex-grow bg-gradient-to-l from-[#e60000] to-transparent opacity-50"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="glass-card rounded-xl p-2 group hover:-translate-y-2 transition-transform duration-300">
+                    <div class="thumbnail-container overflow-hidden rounded-lg border border-gray-800 h-64 bg-gray-900 flex items-center justify-center relative">
+                        <img 
+                            src="Untitled design (1).jpg" 
+                            alt="المبيعات انفجرت" 
+                            class="w-full h-full object-cover rounded-lg"
+                            onerror="this.src='https://placehold.co/800x450/111/e60000?text=المبيعات+انفجرت'"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80 pointer-events-none"></div>
+                        <div class="absolute bottom-4 right-4 left-4 pointer-events-none">
+                            <h3 class="text-xl font-bold text-white drop-shadow-lg">المبيعات انفجرت!</h3>
+                            <p class="text-sm text-gray-300">تصميم يوتيوب / بيزنس</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-xl p-2 group hover:-translate-y-2 transition-transform duration-300">
+                    <div class="thumbnail-container overflow-hidden rounded-lg border border-gray-800 h-64 bg-gray-900 flex items-center justify-center relative">
+                        <img 
+                            src="Untitled design (4).jpg" 
+                            alt="أسرع شحن في مصر" 
+                            class="w-full h-full object-cover rounded-lg"
+                            onerror="this.src='https://placehold.co/800x450/111/e60000?text=أسرع+شحن'"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80 pointer-events-none"></div>
+                        <div class="absolute bottom-4 right-4 left-4 pointer-events-none">
+                            <h3 class="text-xl font-bold text-white drop-shadow-lg">أسرع شحن في مصر؟</h3>
+                            <p class="text-sm text-gray-300">تصميم يوتيوب / لوجستيكس</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-xl p-2 group hover:-translate-y-2 transition-transform duration-300">
+                    <div class="thumbnail-container overflow-hidden rounded-lg border border-gray-800 h-64 bg-gray-900 flex items-center justify-center relative">
+                        <img 
+                            src="Untitled design.jpg" 
+                            alt="صدمة أسعار العقارات" 
+                            class="w-full h-full object-cover rounded-lg"
+                            onerror="this.src='https://placehold.co/800x450/111/e60000?text=أسعار+العقارات'"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80 pointer-events-none"></div>
+                        <div class="absolute bottom-4 right-4 left-4 pointer-events-none">
+                            <h3 class="text-xl font-bold text-white drop-shadow-lg">صدمة أسعار العقارات 2026</h3>
+                            <p class="text-sm text-gray-300">تصميم يوتيوب / عقارات</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-xl p-2 group hover:-translate-y-2 transition-transform duration-300">
+                    <div class="thumbnail-container overflow-hidden rounded-lg border border-gray-800 h-64 bg-gray-900 flex items-center justify-center relative">
+                        <img 
+                            src="Untitled design34.jpg" 
+                            alt="مفاجأة امتحان الثانوية" 
+                            class="w-full h-full object-cover rounded-lg"
+                            onerror="this.src='https://placehold.co/800x450/111/e60000?text=امتحان+الثانوية'"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80 pointer-events-none"></div>
+                        <div class="absolute bottom-4 right-4 left-4 pointer-events-none">
+                            <h3 class="text-xl font-bold text-white drop-shadow-lg">مفاجأة امتحان الثانوية</h3>
+                            <p class="text-sm text-gray-300">تصميم يوتيوب / تعليم</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-xl p-2 group hover:-translate-y-2 transition-transform duration-300 lg:col-span-2">
+                    <div class="thumbnail-container overflow-hidden rounded-lg border border-gray-800 h-64 bg-gray-900 flex items-center justify-center relative">
+                        <img 
+                            src="Untitled design111.jpg" 
+                            alt="الفرق واضح من أول جلسة" 
+                            class="w-full h-full object-cover rounded-lg"
+                            onerror="this.src='https://placehold.co/800x450/111/e60000?text=الفرق+واضح'"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80 pointer-events-none"></div>
+                        <div class="absolute bottom-4 right-4 left-4 pointer-events-none">
+                            <h3 class="text-xl font-bold text-white drop-shadow-lg">الفرق واضح من أول جلسة</h3>
+                            <p class="text-sm text-gray-300">تصميم يوتيوب / تجميل وعناية</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing" class="py-20 bg-[#0a0f1c] relative z-10 border-t border-gray-800">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-black mb-4">باقات <span class="text-[#e60000]">الانفجار البصري</span></h2>
+                    <p class="text-gray-400 text-lg max-w-2xl mx-auto">اختر الباقة المناسبة لتفجير مبيعاتك وتعزيز هويتك البصرية.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="glass-card p-8 rounded-2xl flex flex-col justify-between hover:-translate-y-2 transition-transform duration-300">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-2">حزمة السوشيال ميديا</h3>
+                            <p class="text-gray-400 mb-6 text-sm">مثالية للحملات الإعلانية القوية.</p>
+                            <div class="text-3xl font-black text-[#e60000] mb-6 font-oswald tracking-widest">
+                                <span class="text-lg text-gray-300 font-cairo mr-2">إيديشن</span> 350 ج.م
+                            </div>
+                            <ul class="space-y-3 font-bold text-sm mb-8">
+                                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#e60000] shadow-neon"></span> 3 تصاميم باختيارك (تيك توك/يوتيوب/إنستا)</li>
+                                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#e60000] shadow-neon"></span> حرية كاملة في اختيار نوع التصميم</li>
+                                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#e60000] shadow-neon"></span> دمج سينمائي واحترافي</li>
+                            </ul>
+                        </div>
+                        <a href="https://wa.me/201111572022" target="_blank" rel="noreferrer" class="block text-center py-3 border border-[#e60000] text-[#e60000] font-bold rounded hover:bg-[#e60000] hover:text-white transition-all">اطلب الآن</a>
+                    </div>
+
+                    <div class="glass-card p-8 rounded-2xl flex flex-col justify-between relative border-[#e60000] shadow-neon transform md:scale-105 z-10">
+                        <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-[#e60000] text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+                            الأكثر طلباً
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold mb-2">وحش اليوتيوب</h3>
+                            <p class="text-gray-400 mb-6 text-sm">لصناع المحتوى والقنوات التجارية.</p>
+                            <div class="text-4xl font-black text-white mb-6 font-oswald tracking-widest">
+                                <span class="text-xl text-gray-300 font-cairo mr-2">إيديشن</span> 550 ج.م
+                            </div>
+                            <ul class="space-y-3 font-bold text-sm mb-8">
+                                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#e60000] shadow-neon"></span> 6 تصاميم احترافية</li>
+                                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#e60000] shadow-neon"></span> بنر + كافر + 4 تصاميم تحبها</li>
+                                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#e60000] shadow-neon"></span> مرونة في استبدال أي تصميم</li>
+                            </ul>
+                        </div>
+                        <a href="https://wa.me/201111572022" target="_blank" rel="noreferrer" class="block text-center py-3 bg-[#e60000] text-white font-black rounded hover:bg-red-700 hover-shadow-neon transition-all">اطلب الآن</a>
+                    </div>
+
+                    <div class="glass-card p-8 rounded-2xl flex flex-col justify-between hover:-translate-y-2 transition-transform duration-300">
+                        <div>
+                            <h3 class="text-2xl font-bold mb-2">هوية المحارب</h3>
+                            <p class="text-gray-400 mb-6 text-sm">بناء الهوية البصرية من الصفر.</p>
+                            <div class="text-3xl font-black text-[#e60000] mb-6 font-oswald tracking-widest">
+                                <span class="text-lg text-gray-300 font-cairo mr-2">إيديشن</span> 1000 ج.م
+                            </div>
+                            <ul class="space-y-3 font-bold text-sm mb-8">
+                                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#e60000] shadow-neon"></span> 10 تصاميم شاملة</li>
+                                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#e60000] shadow-neon"></span> 2 بنر + 2 كافر + 6 تصاميم تحبها</li>
+                                <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#e60000] shadow-neon"></span> مرونة في استبدال أي تصميم</li>
+                            </ul>
+                        </div>
+                        <a href="https://wa.me/201111572022" target="_blank" rel="noreferrer" class="block text-center py-3 border border-[#e60000] text-[#e60000] font-bold rounded hover:bg-[#e60000] hover:text-white transition-all">اطلب الآن</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="py-20 bg-[#05080f] border-t border-gray-800 relative z-10">
+            <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl font-black mb-6">قوة <span class="text-[#e60000]">التأثير البصري</span></h2>
+                    <p class="text-gray-400 mb-8 leading-relaxed text-lg">
+                        بصفتي Lead Branding Engine، لا أصمم مجرد صور، بل أبني واجهات بصرية تخطف الأنظار وتزيد المبيعات. كل تصميم هو "منطقة حرب" يتم فيها استخدام التباين، الإضاءة السينمائية، والرسائل القوية للسيطرة على انتباه المشاهد وزيادة النقر (CTR).
+                    </p>
+                    <ul class="space-y-4 font-bold text-lg">
+                        <li class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#e60000] shadow-neon"></span> تصاميم سوشيال ميديا احترافية</li>
+                        <li class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#e60000] shadow-neon"></span> تصميم صور مصغرة لليوتيوب (High CTR Thumbnails)</li>
+                        <li class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#e60000] shadow-neon"></span> دمج وتعديل سينمائي للصور</li>
+                    </ul>
+                </div>
+                <div class="relative">
+                    <div class="absolute inset-0 bg-[#e60000] blur-[100px] opacity-20 rounded-full"></div>
+                    <div class="glass-card p-8 rounded-2xl relative border border-[#e60000]/30">
+                        <h3 class="text-2xl font-bold mb-4 text-center">جاهز لنقل علامتك لمستوى آخر؟</h3>
+                        <div class="text-center">
+                            <p class="text-gray-400 mb-6">تواصل معي الآن للبدء في مشروعك القادم.</p>
+                            <a href="https://wa.me/201111572022" target="_blank" rel="noreferrer" class="inline-block w-full py-4 bg-[#e60000] text-white font-black text-xl rounded hover:bg-red-700 transition-colors hover-shadow-neon">
+                                تواصل عبر واتساب
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="py-8 text-center border-t border-gray-900 bg-[#05080f] relative z-10">
+            <p class="text-gray-500 font-oswald tracking-widest uppercase text-sm">
+                &copy; 2026 MOUSA MONTASER. LEAD BRANDING ENGINE. ALL RIGHTS RESERVED.
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        (function() {
+            const canvas = document.getElementById('sparks-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            
+            let animationFrameId;
+            let sparks = [];
+
+            const resizeCanvas = () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            };
+            
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            class Spark {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = canvas.height + Math.random() * 100;
+                    this.size = Math.random() * 2.5 + 0.5;
+                    this.speedX = Math.random() * 2 - 1;
+                    this.speedY = Math.random() * -3 - 1;
+                    const colors = ['#ff3300', '#ff6600', '#e60000', '#ffaa00'];
+                    this.color = colors[Math.floor(Math.random() * colors.length)];
+                    this.life = 1;
+                    this.decay = Math.random() * 0.015 + 0.005;
+                }
+                
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    this.life -= this.decay;
+                    this.x += Math.sin(this.y * 0.05) * 0.5;
+                }
+                
+                draw() {
+                    ctx.globalAlpha = this.life;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.fill();
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = this.color;
+                }
+            }
+
+            const animate = () => {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                if (sparks.length < 80) {
+                    sparks.push(new Spark());
+                }
+                
+                for (let i = 0; i < sparks.length; i++) {
+                    sparks[i].update();
+                    sparks[i].draw();
+                    
+                    if (sparks[i].life <= 0 || sparks[i].y < 0) {
+                        sparks.splice(i, 1);
+                        i--;
+                    }
+                }
+                animationFrameId = requestAnimationFrame(animate);
+            };
+
+            animate();
+        })();
+    </script>
+</body>
+</html>
